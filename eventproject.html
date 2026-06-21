@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>10-Minute Bomb Timer</title>
+  <style>
+    body {
+      text-align: center;
+      font-family: Arial, sans-serif;
+      background-color: #111;
+      color: white;
+      padding-top: 50px;
+    }
+    #timer {
+      font-size: 48px;
+      color: red;
+      margin: 20px 0;
+    }
+    img {
+      width: 220px;
+      height: auto;
+      margin: 20px;
+    }
+    button {
+      font-size: 18px; 
+      padding: 10px 25px;
+      margin: 10px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    #startBtn { background-color: green; color: white; }
+    #diffuseBtn { background-color: blue; color: white; }
+    #failBtn { background-color: red; color: white; }
+  </style>
+</head>
+<body>
+
+  <h1>💣 10-Minute Bomb Timer</h1>
+  <img id="bombImage" src="bomb.jpg" alt="Bomb">
+  <div id="timer">10:00</div>
+
+  <button id="startBtn">Start Bomb</button>
+  <button id="diffuseBtn">Diffuse</button>
+  <button id="failBtn">Fail</button>
+
+  <script>
+    let totalSeconds = 600; // 10 minutes
+    let timerInterval;
+
+    const timerDisplay = document.getElementById("timer");
+    const bombImage = document.getElementById("bombImage");
+
+    function formatTime(seconds) {
+      const mins = Math.floor(seconds / 60);
+      const secs = seconds % 60;
+      return (mins < 10 ? "0" : "") + mins + ":" + (secs < 10 ? "0" : "") + secs;
+    }
+
+    function updateTimerDisplay() {
+      timerDisplay.textContent = formatTime(totalSeconds);
+    }
+
+    function startBomb() {
+      clearInterval(timerInterval);
+      totalSeconds = 600;
+      updateTimerDisplay();
+      bombImage.src = "bomb.jpg";
+      timerDisplay.style.color = "red";
+
+      timerInterval = setInterval(() => {
+        totalSeconds--;
+        updateTimerDisplay();
+
+        if (totalSeconds <= 0) {
+          clearInterval(timerInterval);
+          explodeBomb();
+        }
+      }, 1000);
+    }
+
+    function diffuseBomb() {
+      clearInterval(timerInterval);
+      bombImage.src = "https://cdn-icons-png.flaticon.com/512/190/190411.png";
+      timerDisplay.textContent = "✅ Bomb Diffused!";
+      timerDisplay.style.color = "lightgreen";
+    }
+
+    function explodeBomb() {
+      bombImage.src = "https://cdn.pixabay.com/photo/2013/07/13/14/06/explosion-162137_960_720.png";
+      timerDisplay.textContent = "💥 BOOM!";
+      timerDisplay.style.color = "orange";
+    }
+
+    function failBomb() {
+      clearInterval(timerInterval);
+      explodeBomb();
+    }
+
+    document.getElementById("startBtn").addEventListener("click", startBomb);
+    document.getElementById("diffuseBtn").addEventListener("click", diffuseBomb);
+    document.getElementById("failBtn").addEventListener("click", failBomb);
+  </script>
+
+</body>
+</html>
